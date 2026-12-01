@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxuryCarExplorer</title>
+    <!-- Website typography: one font for headings, one for all other text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.min.js" integrity="sha384-BJf/nQgxZJU68GxBse97Vdlc8Rh+z9PzzXiS3/BjV+1nQPR7IKn+iJnD3DJvCMaU" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js"></script>
+     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</head>
+<body>
+    <!-- navbar -->
+    <nav class="navbar sm:navbar-expand bg-1 fg-2 navbar1 lce-srv-navbar">
+  <div class="container-fluid">
+     <img src="logo.png" alt="Luxury Car Explorer" class="lce-srv-logo">
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body">
+        <ul class="navbar-nav navbar2">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>&nbsp;
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>&nbsp;
+          <li class="nav-item">
+              <a class="nav-link" href="services.html">Services</a>
+            </li>&nbsp;
+          <li class="nav-item">
+            <a class="nav-link" href="explore.html">Explore</a>
+          </li>&nbsp;
+          <li class="nav-item">
+            <a class="nav-link" href="brands.html">Brands</a>
+          </li>&nbsp;
+          <!-- <li class="nav-item">
+            <a class="nav-link" href="#">Compare</a>
+          </li>&nbsp; -->
+          <li class="nav-item">
+            <a class="nav-link" href="details.html">Details</a>
+          </li>&nbsp;
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>&nbsp;
+        </ul>
+         <!-- <button type="submit" style="margin-left: 180px;" class="navbtn">Explore Collections</button> -->
+           <button type="button" class="navbtn lce-srv-book-btn"
+    onclick="document.getElementById('navbarNav').close()"
+    data-bs-toggle="modal"
+    data-bs-target="#carEnquiryModal">
+    <span>Book Now</span>
+</button>
+      </div>
+    </dialog>
+  </div>
+</nav>
+
+
+<!-- BOOK NOW POPUP -->
+
+<div class="modal fade luxury-book-modal"
+     id="carEnquiryModal"
+     tabindex="-1"
+     aria-labelledby="bookingTitle"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content luxury-book-content">
+            <!-- HEADER -->
+            <div class="modal-header luxury-book-header">
+
+                <div>
+                    <span> LUXURY CAR EXPLORER </span>
+                    <h4>Book Your Dream Car</h4>
+                    <p>Experience luxury beyond imagination.</p>
+                </div>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+
+            </div>
+
+
+            <!-- FORM BODY -->
+            <div class="modal-body luxury-book-body">
+
+                <form id="luxuryBookingForm">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control"
+                                   placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Email Address</label>
+                            <input type="email" class="form-control"
+                                   placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Phone Number</label>
+                            <input type="tel" class="form-control"
+                                   placeholder="Enter phone number"
+                                   pattern="[0-9]{10}" maxlength="10" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Select Car Brand</label>
+                            <select class="form-control" id="bookingBrand" required>
+                                <option value="" disabled selected>Select Brand</option>
+                                <option>BMW</option>
+                                <option>Mercedes-Benz</option>
+                                <option>Audi</option>
+                                <option>Porsche</option>
+                                <option>Ferrari</option>
+                                <option>Lamborghini</option>
+                            </select>
+                        </div>
+
+                        <!-- <div class="col-md-12 mb-3">
+                            <label>Select Car Model</label>
+                            <select class="form-control" id="bookingModel" required>
+                                <option value="" disabled selected>Select Model</option>
+                            </select>
+                        </div> -->
+
+                        <div class="col-md-12 mb-3">
+                            <label>Message</label>
+                            <textarea class="form-control" rows="3"
+                                      placeholder="Write your message..."
+                                      required></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="luxury-book-buttons">
+
+                        <!-- <button type="button" class="book-reset"
+                                id="bookingReset">
+                            
+                        </button> -->
+
+                        <button type="submit" class="book-submit">
+                            Submit 
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+  
+<!-- breadcrups -->
+ <section class="breadcrumb-section">
+ <nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a class="breadcrumb-link" href="index.html">Home</a>
+    </li>
+    <li class="breadcrumb-divider"></li>
+    <li class="breadcrumb-item" aria-current="page">
+      <a class="breadcrumb-link active" href="brands.html">Brands</a>
+    </li>
+  </ol>
+</nav>
+</section>
+
+<section class="brand-showcase">
+
+    <div class="brand-heading">
+        <span>THE WORLD OF AUTOMOTIVE EXCELLENCE</span>
+        <h2>LEGENDARY BRANDS</h2>
+        <p>Discover the Icons of Luxury</p>
+    </div>
+
+    <div class="brand-content-container trans3d">
+        <section class="brand-carousel-container trans3d">
+
+            <figure class="brand-carousel-item trans3d">
+    <div class="brand-carousel-inner trans3d">
+        <img src="carlogo1.png" alt="BMW Logo">
+        <h3>BMW</h3>
+        <p>Sheer Driving Pleasure</p>
+    </div>
+</figure>
+
+            <figure class="brand-carousel-item trans3d">
+                <div class="brand-carousel-inner trans3d">
+                    <img src="carlogo2.png" alt="">
+                    <h3>MERCEDES-BENZ</h3>
+                    <p>The Best or Nothing</p>
+                </div>
+            </figure>
+
+            <figure class="brand-carousel-item trans3d">
+                <div class="brand-carousel-inner trans3d">
+                    <img src="carlogo3.png" alt="">
+                    <h3>AUDI</h3>
+                    <p>Vorsprung durch Technik</p>
+                </div>
+            </figure>
+
+            <figure class="brand-carousel-item trans3d">
+                <div class="brand-carousel-inner trans3d">
+                    <img src="carlogo4.png" alt="">
+                    <h3>PORSCHE</h3>
+                    <p>Driven by Dreams</p>
+                </div>
+            </figure>
+
+            <figure class="brand-carousel-item trans3d">
+                <div class="brand-carousel-inner trans3d">
+                    <img src="carlogo5.png" alt="">
+                    <h3>FERRARI</h3>
+                    <p>We Are The Competition</p>
+                </div>
+            </figure>
+
+            <figure class="brand-carousel-item trans3d">
+                <div class="brand-carousel-inner trans3d">
+                    <img src="carlogo6.png" alt="">
+                    <h3>LAMBORGHINI</h3>
+                    <p>Expect the Unexpected</p>
+                </div>
+            </figure>
+
+        </section>
+    </div>
+
+</section>
+<!-- explorecards -->
+ <section class="lce-brand-section">
+
+    <div class="lce-brand-heading">
+        <span>EXCLUSIVE AUTOMOTIVE COLLECTION</span>
+        <h2>Explore Luxury Brands</h2>
+        <p>Discover the world's most iconic luxury automotive brands.</p>
+    </div>
+
+    <div class="lce-brand-wrapper">
+
+        <!-- BMW -->
+        <div class="lce-brand-card">
+
+            <img src="car26.jpg"
+                 alt="BMW" class="lce-brand-image">
+
+            <div class="lce-brand-intro">
+                <span>01 / GERMANY</span>
+                <h2>BMW</h2>
+                <p>Experience the perfect combination of luxury, performance and innovation.</p>
+                <!-- <button class="lce-view-btn">View Details <span>↗</span></button> -->
+                 <button class="lce-view-btn" onclick="lceShowDetails(this)">
+    View Details <span>↗</span>
+</button>
+            </div>
+
+            <div class="lce-brand-details">
+                <!-- <button class="lce-close-btn">×</button> -->
+                 <button class="lce-close-btn" onclick="lceCloseDetails(this)">
+    ×
+</button>
+                <span>GERMAN AUTOMOTIVE EXCELLENCE</span>
+                <h2>BMW</h2>
+                <p class="lce-details-description">
+                    BMW is known for its premium vehicles, sporty performance
+                    and advanced automotive technology.
+                </p>
+                <div class="lce-info">
+                    <p><b>Founded:</b> 1916</p>
+                    <p><b>Country:</b> Germany</p>
+                    <p><b>Founder:</b> Karl Rapp</p>
+                    <p><b>Speciality:</b> Performance & Innovation</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- MERCEDES -->
+        <div class="lce-brand-card">
+
+            <img src="car27.jpg"
+                 alt="Mercedes Benz" class="lce-brand-image">
+
+            <div class="lce-brand-intro">
+                <span>02 / GERMANY</span>
+                <h2>Mercedes-Benz</h2>
+                <p>Discover timeless elegance, premium comfort and engineering excellence.</p>
+                <!-- <button class="lce-view-btn">View Details <span>↗</span></button> -->
+                 <button class="lce-view-btn" onclick="lceShowDetails(this)">
+    View Details <span>↗</span>
+</button>
+            </div>
+
+            <div class="lce-brand-details">
+                <!-- <button class="lce-close-btn">×</button> -->
+                  <button class="lce-close-btn" onclick="lceCloseDetails(this)">
+    ×
+</button>
+                <span>THE ART OF LUXURY</span>
+                <h2>Mercedes-Benz</h2>
+                <p class="lce-details-description">
+                    Mercedes-Benz represents luxury, comfort, safety
+                    and sophisticated automotive engineering.
+                </p>
+                <div class="lce-info">
+                    <p><b>Founded:</b> 1926</p>
+                    <p><b>Country:</b> Germany</p>
+                    <p><b>Founder:</b> Karl Benz & Gottlieb Daimler</p>
+                    <p><b>Speciality:</b> Luxury & Comfort</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- AUDI -->
+        <div class="lce-brand-card">
+
+            <img src="car28.jpg"
+                 alt="Audi" class="lce-brand-image">
+
+            <div class="lce-brand-intro">
+                <span>03 / GERMANY</span>
+                <h2>Audi</h2>
+                <p>Where modern design meets intelligent technology and precision.</p>
+                <!-- <button class="lce-view-btn">View Details <span>↗</span></button> -->
+                 <button class="lce-view-btn" onclick="lceShowDetails(this)">
+    View Details <span>↗</span>
+</button>
+            </div>
+
+            <div class="lce-brand-details">
+                <!-- <button class="lce-close-btn">×</button> -->
+                  <button class="lce-close-btn" onclick="lceCloseDetails(this)">
+    ×
+</button>
+                <span>PROGRESS THROUGH TECHNOLOGY</span>
+                <h2>Audi</h2>
+                <p class="lce-details-description">
+                    Audi is famous for its elegant designs, advanced
+                    technology and quattro all-wheel-drive system.
+                </p>
+                <div class="lce-info">
+                    <p><b>Founded:</b> 1909</p>
+                    <p><b>Country:</b> Germany</p>
+                    <p><b>Founder:</b> August Horch</p>
+                    <p><b>Speciality:</b> Technology & Design</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- FERRARI -->
+        <div class="lce-brand-card">
+
+            <img src="car29.jpg"
+                 alt="Ferrari" class="lce-brand-image">
+
+            <div class="lce-brand-intro">
+                <span>04 / ITALY</span>
+                <h2>Ferrari</h2>
+                <p>Feel the passion of Italian design and extraordinary racing heritage.</p>
+                <!-- <button class="lce-view-btn">View Details <span>↗</span></button> -->
+                 <button class="lce-view-btn" onclick="lceShowDetails(this)">
+    View Details <span>↗</span>
+</button>
+            </div>
+
+            <div class="lce-brand-details">
+                <!-- <button class="lce-close-btn">×</button> -->
+                  <button class="lce-close-btn" onclick="lceCloseDetails(this)">
+    ×
+</button>
+                <span>THE SPIRIT OF RACING</span>
+                <h2>Ferrari</h2>
+                <p class="lce-details-description">
+                    Ferrari is an iconic Italian sports car manufacturer
+                    known for speed, racing and exclusive supercars.
+                </p>
+                <div class="lce-info">
+                    <p><b>Founded:</b> 1939</p>
+                    <p><b>Country:</b> Italy</p>
+                    <p><b>Founder:</b> Enzo Ferrari</p>
+                    <p><b>Speciality:</b> Racing & Supercars</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- LAMBORGHINI -->
+        <div class="lce-brand-card">
+
+            <img src="car30.jpg"
+                 alt="Lamborghini" class="lce-brand-image">
+
+            <div class="lce-brand-intro">
+                <span>05 / ITALY</span>
+                <h2>Lamborghini</h2>
+                <p>Explore bold styling, powerful engines and extraordinary performance.</p>
+                <!-- <button class="lce-view-btn">View Details <span>↗</span></button> -->
+                 <button class="lce-view-btn" onclick="lceShowDetails(this)">
+    View Details <span>↗</span>
+</button>
+            </div>
+
+            <div class="lce-brand-details">
+                <!-- <button class="lce-close-btn">×</button> -->
+                  <button class="lce-close-btn" onclick="lceCloseDetails(this)">
+    ×
+</button>
+                <span>BEYOND THE ORDINARY</span>
+                <h2>Lamborghini</h2>
+                <p class="lce-details-description">
+                    Lamborghini creates dramatic supercars with
+                    powerful engines and distinctive Italian styling.
+                </p>
+                <div class="lce-info">
+                    <p><b>Founded:</b> 1963</p>
+                    <p><b>Country:</b> Italy</p>
+                    <p><b>Founder:</b> Ferruccio Lamborghini</p>
+                    <p><b>Speciality:</b> Supercars & Performance</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- PORSCHE -->
+        <div class="lce-brand-card">
+
+            <img src="car31.jpg"
+                 alt="Porsche" class="lce-brand-image">
+
+            <div class="lce-brand-intro">
+                <span>06 / GERMANY</span>
+                <h2>Porsche</h2>
+                <p>Discover a legacy of precision, power and timeless sports car design.</p>
+                <!-- <button class="lce-view-btn">View Details <span>↗</span></button> -->
+                 <button class="lce-view-btn" onclick="lceShowDetails(this)">
+    View Details <span>↗</span>
+</button>
+            </div>
+
+            <div class="lce-brand-details">
+                <!-- <button class="lce-close-btn">×</button> -->
+                  <button class="lce-close-btn" onclick="lceCloseDetails(this)">
+    ×
+</button>
+                <span>DRIVEN BY PERFORMANCE</span>
+                <h2>Porsche</h2>
+                <p class="lce-details-description">
+                    Porsche is renowned for its precision-engineered
+                    sports cars, performance and distinctive design.
+                </p>
+                <div class="lce-info">
+                    <p><b>Founded:</b> 1931</p>
+                    <p><b>Country:</b> Germany</p>
+                    <p><b>Founder:</b> Ferdinand Porsche</p>
+                    <p><b>Speciality:</b> Sports Cars & Engineering</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- footer -->
+
+<div class="footer-container-fluid">
+
+  <!-- Section 1 -->
+  <div class="footer-section">
+    <img src="logo.png" class="footer-logo" alt="Logo" style="width: 150px; height: 150px;">
+
+    <p class="footer-description">
+      Discover the world of luxury automobiles.
+      Explore premium brands, elegant designs,
+      and exceptional driving experiences.
+    </p><br>
+
+    <!-- <h5>Follow Us</h5> -->
+    <div class="footer-social">
+      <a href="#"><img src="Whatsapp.png" alt="" style="width: 55PX; height: 55PX;"></a>
+      <a href="#"><img src="youtube.png" alt="" style="width: 50px; height: 50px;"></a>
+      <a href="#"><img src="instagram.png" alt="" style="width: 45px; height: 45px;"></a>
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="footer-section">
+    <div class="footlinks">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="brands.html">Brands</a></li>
+      <li><a href="details.html">Details</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="footer-section">
+   <div class="footcon">
+    <h4>Contact Us</h4>
+    <ul class="contact-list">
+      <li><img src="img11.png" alt="" style="width: 20px; height: 20px;"> &nbsp; info@luxurycarexplorer.com</li>
+      <li><img src="img13.png" alt="" style="width: 20px; height: 20px;"> &nbsp; +91 98765 43210</li>
+      <li><img src="img12.png" alt="" style="width: 20px; height: 20px;"> &nbsp; www.luxurycarexplorer.com</li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="footer-section">
+    <div class="footloc">
+    <h4>Our Location</h4>
+    <!-- <ul class="contact-list">
+      <li><i class="fa fa-map-marker"></i> Tamil Nadu, India</li>
+    </ul>
+    <p class="location-text">
+      Experience automotive excellence
+      and discover your dream car with us.
+    </p> -->
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125324.1635818766!2d76.87777191069816!3d11.010081054490474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859af2f971cb5%3A0x2fc1c81e183ed282!2sCoimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1793873435102!5m2!1sen!2sin" width="250" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+</div>
+
+
+<div class="copy">
+  <p>&copy; 2026 Luxury Car Explorer. All Rights Reserved.</p>
+</div>
+
+</body>
+</html>

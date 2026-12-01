@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Luxury Car Explorer | Services</title>
+
+<!-- ONLY YOUR FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.min.js" integrity="sha384-BJf/nQgxZJU68GxBse97Vdlc8Rh+z9PzzXiS3/BjV+1nQPR7IKn+iJnD3DJvCMaU" crossorigin="anonymous"></script>
+   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+<style>
+
+/* ===============================
+   LUXURY SERVICES PAGE
+================================ */
+
+:root {
+    --lce-srv-black: #080808;
+    --lce-srv-dark: #111111;
+    --lce-srv-card: #151515;
+    --lce-srv-gold: #c6a36b;
+    --lce-srv-lightgold: #e5c990;
+    --lce-srv-white: #f5f2ec;
+    --lce-srv-gray: #969696;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--lce-srv-black);
+    color: var(--lce-srv-white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===============================
+   HERO SECTION
+================================ */
+
+.lce-srv-hero {
+    min-height: 75vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.65),
+            rgba(0,0,0,.92)
+        ),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=90");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.lce-srv-hero::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(
+        circle,
+        rgba(198,163,107,.13),
+        transparent 70%
+    );
+    top: -250px;
+    right: -150px;
+    animation: lceSrvGlow 7s ease-in-out infinite alternate;
+}
+
+.lce-srv-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+}
+
+.lce-srv-label {
+    color: var(--lce-srv-gold);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 25px;
+
+    animation: lceSrvFadeDown 1s ease both;
+}
+
+.lce-srv-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 105px);
+    line-height: 1.1;
+    font-weight: 500;
+    animation: lceSrvTitle 1.2s ease both;
+}
+
+.lce-srv-hero h1 span {
+    display: block;
+    color: var(--lce-srv-gold);
+    font-style: italic;
+    animation: lceSrvGoldReveal 1.5s ease both;
+}
+
+.lce-srv-hero p {
+    max-width: 650px;
+    margin: 25px auto;
+    color: #c4c4c4;
+    font-size: 15px;
+    line-height: 1.9;
+    animation: lceSrvFadeUp 1.3s ease both;
+}
+
+.lce-srv-explore-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 35px;
+    color: #080808;
+    background: var(--lce-srv-gold);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: .4s;
+    animation: lceSrvFadeUp 1.5s ease both;
+}
+
+.lce-srv-explore-btn:hover {
+    color: black;
+    background: #f0d8a6;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 35px rgba(198,163,107,.25);
+}
+
+/* ===============================
+   INTRO
+================================ */
+
+.lce-srv-intro {
+    padding: 100px 8% 60px;
+    text-align: center;
+}
+
+.lce-srv-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 500;
+}
+
+.lce-srv-intro h2 span {
+    color: var(--lce-srv-gold);
+}
+
+.lce-srv-intro p {
+    max-width: 650px;
+    margin: 20px auto;
+    color: var(--lce-srv-gray);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* ===============================
+   SERVICES GRID
+================================ */
+
+.lce-srv-grid {
+    padding: 40px 8% 110px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Service card */
+
+.lce-srv-card {
+    min-height: 360px;
+    position: relative;
+    padding: 35px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #181818, #0e0e0e);
+    border: 1px solid rgba(198,163,107,.15);
+    transition: transform .5s ease, border .5s ease;
+    transform-style: preserve-3d;
+}
+
+/* Moving border effect */
+
+.lce-srv-card::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: conic-gradient(
+        transparent 0deg,
+        transparent 280deg,
+        var(--lce-srv-gold) 330deg,
+        transparent 360deg
+    );
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+.lce-srv-card:hover::before {
+    opacity: 1;
+    animation: lceSrvBorderSpin 3s linear infinite;
+}
+
+/* Inner background */
+
+.lce-srv-card::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    background: #101010;
+    z-index: 0;
+}
+
+/* Card content */
+
+.lce-srv-inner {
+    position: relative;
+    z-index: 2;
+}
+
+/* Number */
+
+.lce-srv-number {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    color: rgba(198,163,107,.2);
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    transition: .5s;
+}
+
+.lce-srv-card:hover .lce-srv-number {
+    color: rgba(198,163,107,.5);
+    transform: translateY(-8px);
+}
+
+/* Icon */
+
+.lce-srv-icon {
+    width: 65px;
+    height: 65px;
+    border: 1px solid rgba(198,163,107,.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lce-srv-gold);
+    margin-bottom: 30px;
+    transition: .5s;
+}
+
+.lce-srv-icon svg {
+    width: 30px;
+    height: 30px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.4;
+}
+
+.lce-srv-card:hover .lce-srv-icon {
+    background: var(--lce-srv-gold);
+    color: #080808;
+    transform: rotateY(180deg);
+}
+
+/* Title */
+
+.lce-srv-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    transition: .4s;
+}
+
+.lce-srv-card:hover h3 {
+    color: var(--lce-srv-lightgold);
+}
+
+/* Description */
+
+.lce-srv-card p {
+    color: #929292;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Link */
+
+.lce-srv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    text-decoration: none;
+    color: var(--lce-srv-gold);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    transition: .4s;
+}
+
+.lce-srv-link span {
+    transition: .4s;
+}
+
+.lce-srv-link:hover {
+    color: #f1d6a1;
+}
+
+.lce-srv-link:hover span {
+    transform: translateX(8px);
+}
+
+/* ===============================
+   FEATURED SERVICE
+================================ */
+
+.lce-srv-feature {
+    grid-column: span 2;
+    min-height: 400px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.95) 0%,
+            rgba(0,0,0,.75) 50%,
+            rgba(0,0,0,.15) 100%
+        ),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=90");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+}
+
+.lce-srv-feature .lce-srv-inner {
+    max-width: 450px;
+}
+
+.lce-srv-feature h3 {
+    font-size: 38px;
+}
+
+.lce-srv-feature p {
+    color: #c5c5c5;
+}
+
+/* ===============================
+   GOLD MARQUEE
+================================ */
+
+.lce-srv-marquee {
+    border-top: 1px solid rgba(198,163,107,.3);
+    border-bottom: 1px solid rgba(198,163,107,.3);
+    overflow: hidden;
+    padding: 25px 0;
+    background: #0d0d0d;
+    margin-bottom: 50px;
+}
+
+.lce-srv-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: lceSrvMarquee 25s linear infinite;
+}
+
+.lce-srv-marquee-track span {
+    padding: 0 40px;
+    color: var(--lce-srv-gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    white-space: nowrap;
+}
+
+.lce-srv-marquee-track span i {
+    font-style: normal;
+    font-size: 13px;
+    padding-left: 30px;
+}
+
+/* ===============================
+   EXPERIENCE SECTION
+================================ */
+
+.lce-srv-experience {
+    padding: 80px 8%;
+    text-align: center;
+    position: relative;
+}
+
+.lce-srv-experience h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 500;
+}
+
+.lce-srv-experience h2 span {
+    color: var(--lce-srv-gold);
+}
+
+.lce-srv-experience p {
+    color: #969696;
+    margin: 20px auto;
+    max-width: 600px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.lce-srv-cta {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 40px;
+    border: 1px solid var(--lce-srv-gold);
+    color: var(--lce-srv-gold);
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 12px;
+    text-transform: uppercase;
+    transition: .4s;
+}
+
+.lce-srv-cta:hover {
+    background: var(--lce-srv-gold);
+    color: #000;
+    box-shadow: 0 0 25px rgba(198,163,107,.2);
+}
+
+/* ===============================
+   SCROLL REVEAL
+================================ */
+
+.lce-srv-reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.lce-srv-reveal.lce-srv-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+
+@keyframes lceSrvFadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lceSrvFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lceSrvTitle {
+    from {
+        opacity: 0;
+        letter-spacing: 15px;
+        transform: scale(.9);
+    }
+    to {
+        opacity: 1;
+        letter-spacing: normal;
+        transform: scale(1);
+    }
+}
+
+@keyframes lceSrvGoldReveal {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes lceSrvGlow {
+    from {
+        transform: translate(0, 0);
+        opacity: .5;
+    }
+    to {
+        transform: translate(-100px, 100px);
+        opacity: 1;
+    }
+}
+
+@keyframes lceSrvBorderSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes lceSrvMarquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1000px) {
+    .lce-srv-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lce-srv-feature {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .lce-srv-hero {
+        min-height: 65vh;
+    }
+
+    .lce-srv-hero h1 {
+        font-size: 48px;
+    }
+
+    .lce-srv-label {
+        letter-spacing: 3px;
+    }
+
+    .lce-srv-grid {
+        grid-template-columns: 1fr;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .lce-srv-feature {
+        grid-column: span 1;
+        min-height: 380px;
+    }
+
+    .lce-srv-card {
+        min-height: 330px;
+    }
+
+    .lce-srv-feature h3 {
+        font-size: 30px;
+    }
+
+    .lce-srv-intro {
+        padding: 70px 5% 30px;
+    }
+
+    .lce-srv-experience {
+        padding: 60px 5%;
+    }
+}
+
+/* Reduced animation for accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+     <!-- navbar -->
+   <nav class="navbar sm:navbar-expand bg-1 fg-2 navbar1 lce-srv-navbar">
+    <div class="container-fluid">
+      <img src="logo.png" alt="Luxury Car Explorer" class="lce-srv-logo">
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+        </div>
+        <div class="drawer-body">
+          <ul class="navbar-nav navbar2">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>&nbsp;
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>&nbsp;
+             <li class="nav-item">
+              <a class="nav-link" href="services.html">Services</a>
+            </li>&nbsp;
+            <li class="nav-item">
+              <a class="nav-link" href="explore.html">Explore</a>
+            </li>&nbsp;
+            <li class="nav-item">
+              <a class="nav-link" href="brands.html">Brands</a>
+            </li>&nbsp;
+            <li class="nav-item">
+              <a class="nav-link" href="details.html">Details</a>
+            </li>&nbsp;
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>&nbsp;
+          </ul>
+          <button type="button" class="navbtn lce-srv-book-btn"
+    onclick="document.getElementById('navbarNav').close()"
+    data-bs-toggle="modal"
+    data-bs-target="#carEnquiryModal">
+    <span>Book Now</span>
+</button>
+        </div>
+      </dialog>
+    </div>
+  </nav>
+<!-- BOOK NOW POPUP -->
+
+<div class="modal fade luxury-book-modal"
+     id="carEnquiryModal"
+     tabindex="-1"
+     aria-labelledby="bookingTitle"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content luxury-book-content">
+            <!-- HEADER -->
+            <div class="modal-header luxury-book-header">
+
+                <div>
+                    <span> LUXURY CAR EXPLORER </span>
+                    <h4>Book Your Dream Car</h4>
+                    <p>Experience luxury beyond imagination.</p>
+                </div>
+
+                <button type="button"
+        class="btn-close"
+        data-bs-dismiss="modal"
+        aria-label="Close">
+</button>
+
+            </div>
+
+
+            <!-- FORM BODY -->
+            <div class="modal-body luxury-book-body">
+
+                <form id="luxuryBookingForm">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control"
+                                   placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Email Address</label>
+                            <input type="email" class="form-control"
+                                   placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Phone Number</label>
+                            <input type="tel" class="form-control"
+                                   placeholder="Enter phone number"
+                                   pattern="[0-9]{10}" maxlength="10" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Select Car Brand</label>
+                            <select class="form-control" id="bookingBrand" required>
+                                <option value="" disabled selected>Select Brand</option>
+                                <option>BMW</option>
+                                <option>Mercedes-Benz</option>
+                                <option>Audi</option>
+                                <option>Porsche</option>
+                                <option>Ferrari</option>
+                                <option>Lamborghini</option>
+                            </select>
+                        </div>
+
+                        <!-- <div class="col-md-12 mb-3">
+                            <label>Select Car Model</label>
+                            <select class="form-control" id="bookingModel" required>
+                                <option value="" disabled selected>Select Model</option>
+                            </select>
+                        </div> -->
+
+                        <div class="col-md-12 mb-3">
+                            <label>Message</label>
+                            <textarea class="form-control" rows="3"
+                                      placeholder="Write your message..."
+                                      required></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="luxury-book-buttons">
+
+                        <!-- <button type="button" class="book-reset"
+                                id="bookingReset">
+                            
+                        </button> -->
+
+                        <button type="submit" class="book-submit">
+                            Submit 
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- breadcrups -->
+ <section class="breadcrumb-section">
+ <nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a class="breadcrumb-link" href="index.html">Home</a>
+    </li>
+    <li class="breadcrumb-divider"></li>
+    <li class="breadcrumb-item" aria-current="page">
+      <a class="breadcrumb-link active" href="services.html">Services</a>
+    </li>
+  </ol>
+</nav>
+</section>
+<!-- ===============================
+     HERO
+================================ -->
+
+<section class="lce-srv-hero">
+
+    <div class="lce-srv-hero-content">
+
+        <div class="lce-srv-label">
+            Luxury Car Explorer · Exclusive Services
+        </div>
+
+        <h1>
+            Beyond The Drive
+            <span>Into Excellence.</span>
+        </h1>
+
+        <p>
+            Experience more than luxury automobiles.
+            Discover personalized services, extraordinary experiences,
+            and a world designed around your passion for driving.
+        </p>
+
+        <a href="#lce-srv-services" class="lce-srv-explore-btn">
+            Explore Our Services
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ===============================
+     INTRO
+================================ -->
+
+<section class="lce-srv-intro lce-srv-reveal">
+
+    <h2>
+        Crafted Around <span>You.</span>
+    </h2>
+
+    <p>
+        Every detail matters. From discovering your dream car to
+        experiencing it on the road, our services make every moment
+        exceptional.
+    </p>
+
+</section>
+
+
+<!-- ===============================
+     SERVICES
+================================ -->
+
+<section class="lce-srv-grid" id="lce-srv-services">
+
+
+    <!-- FEATURED SERVICE -->
+
+    <div class="lce-srv-card lce-srv-feature lce-srv-reveal">
+
+        <div class="lce-srv-inner">
+
+            <div class="lce-srv-number">01</div>
+
+            <div class="lce-srv-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 11l2-5h14l2 5"/>
+                    <path d="M2 11h20v7H2z"/>
+                    <path d="M5 18v2"/>
+                    <path d="M19 18v2"/>
+                    <circle cx="6" cy="14" r="1"/>
+                    <circle cx="18" cy="14" r="1"/>
+                </svg>
+
+            </div>
+
+            <h3>Personalized Car Discovery</h3>
+
+            <p>
+                Discover the perfect luxury automobile tailored to your
+                lifestyle, personality, preferences and driving dreams.
+            </p>
+
+            <a href="explore.html" class="lce-srv-link">
+                Discover Cars <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- SERVICE 02 -->
+
+    <div class="lce-srv-card lce-srv-reveal">
+
+        <div class="lce-srv-inner">
+
+            <div class="lce-srv-number">02</div>
+
+            <div class="lce-srv-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+
+            </div>
+
+            <h3>Test Drive Experience</h3>
+
+            <p>
+                Get behind the wheel and experience the performance,
+                comfort, power and elegance of your dream car.
+            </p>
+
+            <a href="contact.html" class="lce-srv-link">
+                Book Experience <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- SERVICE 03 -->
+
+    <div class="lce-srv-card lce-srv-reveal">
+
+        <div class="lce-srv-inner">
+
+            <div class="lce-srv-number">03</div>
+
+            <div class="lce-srv-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="M3 10h18"/>
+                    <path d="M7 15h4"/>
+                </svg>
+
+            </div>
+
+            <h3>Flexible Financing</h3>
+
+            <p>
+                Explore flexible financial solutions and make owning
+                your dream luxury car a seamless experience.
+            </p>
+
+            <a href="contact.html" class="lce-srv-link">
+                Learn More <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- SERVICE 04 -->
+
+    <div class="lce-srv-card lce-srv-reveal">
+
+        <div class="lce-srv-inner">
+
+            <div class="lce-srv-number">04</div>
+
+            <div class="lce-srv-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 16l2-5h12l2 5"/>
+                    <path d="M3 16h18v4H3z"/>
+                    <circle cx="7" cy="18" r="1"/>
+                    <circle cx="17" cy="18" r="1"/>
+                    <path d="M8 7h8"/>
+                    <path d="M12 3v4"/>
+                </svg>
+
+            </div>
+
+            <h3>Premium Maintenance</h3>
+
+            <p>
+                Keep your automobile at its finest with expert care,
+                maintenance guidance and premium service support.
+            </p>
+
+            <a href="contact.html" class="lce-srv-link">
+                Explore Care <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- SERVICE 05 -->
+
+    <div class="lce-srv-card lce-srv-reveal">
+
+        <div class="lce-srv-inner">
+
+            <div class="lce-srv-number">05</div>
+
+            <div class="lce-srv-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/>
+                    <path d="M19 16l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>
+                </svg>
+
+            </div>
+
+            <h3>Premium Ownership</h3>
+
+            <p>
+                Enjoy a refined ownership journey with exclusive
+                experiences, personalized assistance and premium benefits.
+            </p>
+
+            <a href="contact.html" class="lce-srv-link">
+                Discover More <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    
+
+</section>
+
+
+<!-- ===============================
+     MOVING MARQUEE
+================================ -->
+
+<section class="lce-srv-marquee">
+
+    <div class="lce-srv-marquee-track">
+
+        <span>EXCEPTIONAL SERVICE <i>✦</i></span>
+        <span>PURE LUXURY <i>✦</i></span>
+        <span>YOUR DREAM DRIVE <i>✦</i></span>
+        <span>BEYOND EXPECTATIONS <i>✦</i></span>
+
+        <span>EXCEPTIONAL SERVICE <i>✦</i></span>
+        <span>PURE LUXURY <i>✦</i></span>
+        <span>YOUR DREAM DRIVE <i>✦</i></span>
+        <span>BEYOND EXPECTATIONS <i>✦</i></span>
+
+    </div>
+
+</section>
+
+
+<!-- ===============================
+     BOTTOM CTA
+================================ -->
+
+<section class="lce-srv-experience lce-srv-reveal">
+
+    <div class="lce-srv-label">
+        Your Journey Starts Here
+    </div>
+
+    <h2>
+        Experience The Art<br>
+        <span>Of Luxury.</span>
+    </h2>
+
+    <p>
+        Your dream car is waiting. Let us help you find the
+        extraordinary experience you've always imagined.
+    </p>
+
+    <a href="explore.html" class="lce-srv-cta">
+        Explore Your Dream Car
+    </a>
+
+</section>
+<!-- footer -->
+
+<div class="footer-container-fluid">
+
+  <!-- Section 1 -->
+  <div class="footer-section">
+    <img src="logo.png" class="footer-logo" alt="Logo" style="width: 150px; height: 150px;">
+
+    <p class="footer-description">
+      Discover the world of luxury automobiles.
+      Explore premium brands, elegant designs,
+      and exceptional driving experiences.
+    </p><br>
+
+    <!-- <h5>Follow Us</h5> -->
+    <div class="footer-social">
+      <a href="#"><img src="Whatsapp.png" alt="" style="width: 55PX; height: 55PX;"></a>
+      <a href="#"><img src="youtube.png" alt="" style="width: 50px; height: 50px;"></a>
+      <a href="#"><img src="instagram.png" alt="" style="width: 45px; height: 45px;"></a>
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="footer-section">
+    <div class="footlinks">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="brands.html">Brands</a></li>
+      <li><a href="details.html">Details</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="footer-section">
+   <div class="footcon">
+    <h4>Contact Us</h4>
+    <ul class="contact-list">
+      <li><img src="img11.png" alt="" style="width: 20px; height: 20px;"> &nbsp; info@luxurycarexplorer.com</li>
+      <li><img src="img13.png" alt="" style="width: 20px; height: 20px;"> &nbsp; +91 98765 43210</li>
+      <li><img src="img12.png" alt="" style="width: 20px; height: 20px;"> &nbsp; www.luxurycarexplorer.com</li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="footer-section">
+    <div class="footloc">
+    <h4>Our Location</h4>
+    <!-- <ul class="contact-list">
+      <li><i class="fa fa-map-marker"></i> Tamil Nadu, India</li>
+    </ul>
+    <p class="location-text">
+      Experience automotive excellence
+      and discover your dream car with us.
+    </p> -->
+   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125324.1635818766!2d76.87777191069816!3d11.010081054490474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859af2f971cb5%3A0x2fc1c81e183ed282!2sCoimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1793873435102!5m2!1sen!2sin" width="250" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+
+</div>
+
+<div class="copy">
+  <p>&copy; 2026 Luxury Car Explorer. All Rights Reserved.</p>
+</div>
+
+
+
+<!-- ===============================
+     JAVASCRIPT
+================================ -->
+
+<script>
+
+/* Scroll reveal animation */
+
+const lceSrvObserver = new IntersectionObserver(
+    (entries) => {
+
+        entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("lce-srv-visible");
+
+                lceSrvObserver.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+document.querySelectorAll(".lce-srv-reveal").forEach((element) => {
+
+    lceSrvObserver.observe(element);
+
+});
+
+
+/* Subtle mouse tilt effect */
+
+document.querySelectorAll(".lce-srv-card:not(.lce-srv-feature)").forEach((card) => {
+
+    card.addEventListener("mousemove", (event) => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = (centerY - y) / 25;
+        const rotateY = (x - centerX) / 25;
+
+        card.style.transcard.style.transform =
+            `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform =
+            "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+
+    });
+
+});
+
+</script>
+
+
+</body>
+</html>

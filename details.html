@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxuryCarExplorer</title>
+    <!-- Website typography: one font for headings, one for all other text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.min.js" integrity="sha384-BJf/nQgxZJU68GxBse97Vdlc8Rh+z9PzzXiS3/BjV+1nQPR7IKn+iJnD3DJvCMaU" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</head>
+<body>
+    <!-- navbar -->
+     <nav class="navbar sm:navbar-expand bg-1 fg-2 navbar1 lce-srv-navbar">
+  <div class="container-fluid">
+    <img src="logo.png" alt="Luxury Car Explorer" class="lce-srv-logo">
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body">
+        <ul class="navbar-nav navbar2">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>&nbsp;
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>&nbsp;
+          <li class="nav-item">
+              <a class="nav-link" href="services.html">Services</a>
+            </li>&nbsp;
+          <li class="nav-item">
+            <a class="nav-link" href="explore.html">Explore</a>
+          </li>&nbsp;
+          <li class="nav-item">
+            <a class="nav-link" href="brands.html">Brands</a>
+          </li>&nbsp;
+          <!-- <li class="nav-item">
+            <a class="nav-link" href="#">Compare</a>
+          </li>&nbsp; -->
+          <li class="nav-item">
+            <a class="nav-link" href="details.html">Details</a>
+          </li>&nbsp;
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>&nbsp;
+        </ul>
+         <!-- <button type="submit"  style="margin-left: 180px;" class="navbtn">Explore Collections</button> -->
+         <button type="button" class="navbtn lce-srv-book-btn"
+    onclick="document.getElementById('navbarNav').close()"
+    data-bs-toggle="modal"
+    data-bs-target="#carEnquiryModal">
+    <span>Book Now</span>
+</button>
+      </div>
+    </dialog>
+  </div>
+</nav>
+
+  <!-- BOOK NOW POPUP -->
+
+<div class="modal fade luxury-book-modal"
+     id="carEnquiryModal"
+     tabindex="-1"
+     aria-labelledby="bookingTitle"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content luxury-book-content">
+            <!-- HEADER -->
+            <div class="modal-header luxury-book-header">
+
+                <div>
+                    <span> LUXURY CAR EXPLORER </span>
+                    <h4>Book Your Dream Car</h4>
+                    <p>Experience luxury beyond imagination.</p>
+                </div>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+
+            </div>
+
+
+            <!-- FORM BODY -->
+            <div class="modal-body luxury-book-body">
+
+                <form id="luxuryBookingForm">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control"
+                                   placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Email Address</label>
+                            <input type="email" class="form-control"
+                                   placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Phone Number</label>
+                            <input type="tel" class="form-control"
+                                   placeholder="Enter phone number"
+                                   pattern="[0-9]{10}" maxlength="10" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Select Car Brand</label>
+                            <select class="form-control" id="bookingBrand" required>
+                                <option value="" disabled selected>Select Brand</option>
+                                <option>BMW</option>
+                                <option>Mercedes-Benz</option>
+                                <option>Audi</option>
+                                <option>Porsche</option>
+                                <option>Ferrari</option>
+                                <option>Lamborghini</option>
+                            </select>
+                        </div>
+
+                        <!-- <div class="col-md-12 mb-3">
+                            <label>Select Car Model</label>
+                            <select class="form-control" id="bookingModel" required>
+                                <option value="" disabled selected>Select Model</option>
+                            </select>
+                        </div> -->
+
+                        <div class="col-md-12 mb-3">
+                            <label>Message</label>
+                            <textarea class="form-control" rows="3"
+                                      placeholder="Write your message..."
+                                      required></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="luxury-book-buttons">
+
+                        <!-- <button type="button" class="book-reset"
+                                id="bookingReset">
+                            
+                        </button> -->
+
+                        <button type="submit" class="book-submit">
+                            Submit 
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+  
+  
+<!-- breadcrups -->
+ <section class="breadcrumb-section">
+ <nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a class="breadcrumb-link" href="index.html">Home</a>
+    </li>
+    <li class="breadcrumb-divider"></li>
+    <li class="breadcrumb-item" aria-current="page">
+      <a class="breadcrumb-link active" href="details.html">Details</a>
+    </li>
+  </ol>
+</nav>
+</section>
+
+ 
+<section class="lce-feature-section">
+
+    <!-- HEADING -->
+    <div class="lce-feature-heading">
+        <span>EXPLORE THE EXTRAORDINARY</span>
+        <h1>Discover Luxury Cars</h1>
+        <p>Explore the world's most iconic automotive masterpieces.</p>
+    </div>
+
+    <!-- SIX CAR CARDS -->
+    <div class="lce-feature-grid">
+
+        <div class="lce-feature-card">
+            <!-- <button class="lce-feature-image-btn" data-car="bmw"> -->
+              <button type="button" class="lce-feature-image-btn" data-car="bmw">
+                <img src="car20.jpg" alt="BMW">
+            </button>
+            <h3>BMW</h3>
+            <p>M4 Competition</p>
+        </div>
+
+        <div class="lce-feature-card">
+            <!-- <button class="lce-feature-image-btn" data-car="mercedes"> -->
+              <button type="button" class="lce-feature-image-btn" data-car="mercedes">
+                <img src="car21.jpg" alt="Mercedes">
+            </button>
+            <h3>Mercedes-Benz</h3>
+            <p>AMG GT 63</p>
+        </div>
+
+        <div class="lce-feature-card">
+            <!-- <button class="lce-feature-image-btn" data-car="audi"> -->
+              <button type="button" class="lce-feature-image-btn" data-car="audi">
+                <img src="car22.jpg" alt="Audi">
+            </button>
+            <h3>Audi</h3>
+            <p>RS e-tron GT</p>
+        </div>
+
+        <div class="lce-feature-card">
+            <!-- <button class="lce-feature-image-btn" data-car="ferrari"> -->
+              <button type="button" class="lce-feature-image-btn" data-car="ferrari">
+                <img src="car23.jpg" alt="Ferrari">
+            </button>
+            <h3>Ferrari</h3>
+            <p>296 GTB</p>
+        </div>
+
+        <div class="lce-feature-card">
+            <!-- <button class="lce-feature-image-btn" data-car="lamborghini"> -->
+              <button type="button" class="lce-feature-image-btn" data-car="lamborghini">
+                <img src="car24.jpg" alt="Lamborghini">
+            </button>
+            <h3>Lamborghini</h3>
+            <p>Huracan Tecnica</p>
+        </div>
+
+        <div class="lce-feature-card">
+            <!-- <button class="lce-feature-image-btn" data-car="porsche"> -->
+              <button type="button" class="lce-feature-image-btn" data-car="porsche">
+                <img src="car25.jpg" alt="Porsche">
+            </button>
+            <h3>Porsche</h3>
+            <p>911 Carrera</p>
+        </div>
+
+    </div>
+
+    <!-- SELECTED CAR DETAILS -->
+    <div class="lce-feature-details" id="lce-feature-details">
+
+        <div class="lce-feature-details-image">
+            <img id="lce-feature-main-image"
+                 src="car20.jpg"
+                 alt="Selected luxury car">
+        </div>
+
+        <div class="lce-feature-details-content">
+
+            <span id="lce-feature-brand">BMW</span>
+
+            <h2 id="lce-feature-model">M4 Competition</h2>
+
+            <p id="lce-feature-about">
+                The BMW M4 Competition combines bold styling,
+                powerful engineering and exceptional driving performance.
+            </p>
+
+            <h3>Technical Specifications</h3>
+
+            <div class="lce-feature-spec-grid">
+
+                <div class="lce-feature-spec">
+                    <span>ENGINE</span>
+                    <h4 id="lce-feature-engine">3.0L Twin-Turbo</h4>
+                </div>
+
+                <div class="lce-feature-spec">
+                    <span>POWER</span>
+                    <h4 id="lce-feature-power">503 HP</h4>
+                </div>
+
+                <div class="lce-feature-spec">
+                    <span>TOP SPEED</span>
+                    <h4 id="lce-feature-speed">250 km/h</h4>
+                </div>
+
+                <div class="lce-feature-spec">
+                    <span>ACCELERATION</span>
+                    <h4 id="lce-feature-acceleration">3.9 Seconds</h4>
+                </div>
+
+            </div>
+
+            <h3>Performance & Design</h3>
+
+            <p id="lce-feature-performance">
+                Designed for dynamic driving, the BMW M4 offers
+                responsive handling and modern performance technology.
+            </p>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- faq -->
+
+
+<section class="lce-faq-section">
+
+    <div class="lce-faq-heading">
+        <span>HAVE QUESTIONS?</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>
+            Everything you need to know about our luxury car collection.
+        </p>
+    </div>
+
+    <div class="lce-faq-wrapper">
+
+        <div class="lce-faq-item">
+            <div class="lce-faq-question">
+                What is Luxury Car Explorer?
+            </div>
+            <div class="lce-faq-answer">
+                <p>
+                    Luxury Car Explorer is a platform where you can explore
+                    premium luxury cars, discover famous brands, and learn
+                    about their specifications, features and performance.
+                </p>
+            </div>
+        </div>
+
+        <div class="lce-faq-item">
+            <div class="lce-faq-question">
+                Which luxury car brands are available?
+            </div>
+            <div class="lce-faq-answer">
+                <p>
+                    You can explore popular luxury brands such as BMW,
+                    Mercedes-Benz, Audi, Ferrari, Lamborghini and Porsche.
+                </p>
+            </div>
+        </div>
+
+        <div class="lce-faq-item">
+            <div class="lce-faq-question">
+                How can I view car specifications?
+            </div>
+            <div class="lce-faq-answer">
+                <p>
+                    Visit the Explore section, select your favourite car
+                    and discover its engine details, horsepower, top speed,
+                    acceleration and performance.
+                </p>
+            </div>
+        </div>
+
+        <div class="lce-faq-item">
+            <div class="lce-faq-question">
+                Can I compare different luxury cars?
+            </div>
+            <div class="lce-faq-answer">
+                <p>
+                    Yes! You can explore different luxury car models and
+                    compare their specifications, designs and performance
+                    to understand their unique features.
+                </p>
+            </div>
+        </div>
+
+        <div class="lce-faq-item">
+            <div class="lce-faq-question">
+                How can I enquire about a luxury car?
+            </div>
+            <div class="lce-faq-answer">
+                <p>
+                    You can visit our Contact page and fill out the enquiry
+                    form with your name, email address and message.
+                    Our team can then respond to your enquiry.
+                </p>
+            </div>
+        </div>
+
+        <div class="lce-faq-item">
+            <div class="lce-faq-question">
+                Can I explore car images and designs?
+            </div>
+            <div class="lce-faq-answer">
+                <p>
+                    Absolutely! Explore our car collections 
+                    to discover the exterior styling, interior design
+                    and unique details of luxury vehicles.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- footer -->
+
+<div class="footer-container-fluid">
+
+  <!-- Section 1 -->
+  <div class="footer-section">
+    <img src="logo.png" class="footer-logo" alt="Logo" style="width: 150px; height: 150px;">
+
+    <p class="footer-description">
+      Discover the world of luxury automobiles.
+      Explore premium brands, elegant designs,
+      and exceptional driving experiences.
+    </p><br>
+
+    <!-- <h5>Follow Us</h5> -->
+    <div class="footer-social">
+      <a href="#"><img src="Whatsapp.png" alt="" style="width: 55PX; height: 55PX;"></a>
+      <a href="#"><img src="youtube.png" alt="" style="width: 50px; height: 50px;"></a>
+      <a href="#"><img src="instagram.png" alt="" style="width: 45px; height: 45px;"></a>
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="footer-section">
+    <div class="footlinks">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="brands.html">Brands</a></li>
+      <li><a href="details.html">Details</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="footer-section">
+   <div class="footcon">
+    <h4>Contact Us</h4>
+    <ul class="contact-list">
+      <li><img src="img11.png" alt="" style="width: 20px; height: 20px;"> &nbsp; info@luxurycarexplorer.com</li>
+      <li><img src="img13.png" alt="" style="width: 20px; height: 20px;"> &nbsp; +91 98765 43210</li>
+      <li><img src="img12.png" alt="" style="width: 20px; height: 20px;"> &nbsp; www.luxurycarexplorer.com</li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="footer-section">
+    <div class="footloc">
+    <h4>Our Location</h4>
+    <!-- <ul class="contact-list">
+      <li><i class="fa fa-map-marker"></i> Tamil Nadu, India</li>
+    </ul>
+    <p class="location-text">
+      Experience automotive excellence
+      and discover your dream car with us.
+    </p> -->
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125324.1635818766!2d76.87777191069816!3d11.010081054490474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859af2f971cb5%3A0x2fc1c81e183ed282!2sCoimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1793873435102!5m2!1sen!2sin" width="250" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+
+</div>
+
+<div class="copy">
+  <p>&copy; 2026 Luxury Car Explorer. All Rights Reserved.</p>
+</div>
+
+
+</body>
+</html>

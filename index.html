@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxuryCarExplorer</title>
+    <!-- Website typography: one font for headings, one for all other text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.min.js" integrity="sha384-BJf/nQgxZJU68GxBse97Vdlc8Rh+z9PzzXiS3/BjV+1nQPR7IKn+iJnD3DJvCMaU" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</head>
+<body>
+  <!-- navbar -->
+   <nav class="navbar sm:navbar-expand bg-1 fg-2 navbar1 lce-srv-navbar">
+    <div class="container-fluid">
+      <img src="logo.png" alt="Luxury Car Explorer" class="lce-srv-logo">
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+        </div>
+        <div class="drawer-body">
+          <ul class="navbar-nav navbar2">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>&nbsp;
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>&nbsp;
+             <li class="nav-item">
+              <a class="nav-link" href="services.html">Services</a>
+            </li>&nbsp;
+            <li class="nav-item">
+              <a class="nav-link" href="explore.html">Explore</a>
+            </li>&nbsp;
+            <li class="nav-item">
+              <a class="nav-link" href="brands.html">Brands</a>
+            </li>&nbsp;
+            <li class="nav-item">
+              <a class="nav-link" href="details.html">Details</a>
+            </li>&nbsp;
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>&nbsp;
+          </ul>
+        <button type="button" class="navbtn lce-srv-book-btn"
+    onclick="document.getElementById('navbarNav').close()"
+    data-bs-toggle="modal"
+    data-bs-target="#carEnquiryModal">
+    <span>Book Now</span>
+</button>
+        </div>
+      </dialog>
+    </div>
+  </nav>
+<!-- BOOK NOW POPUP -->
+
+<div class="modal fade luxury-book-modal"
+     id="carEnquiryModal"
+     tabindex="-1"
+     aria-labelledby="bookingTitle"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content luxury-book-content">
+           <!-- HEADER -->
+<div class="modal-header luxury-book-header">
+
+    <div class="luxury-book-heading">
+        <span>LUXURY CAR EXPLORER</span>
+        <h4>Book Your Dream Car</h4>
+        <p>Experience luxury beyond imagination.</p>
+    </div>
+
+    <button type="button"
+            class="luxury-close-btn"
+            data-bs-dismiss="modal"
+            aria-label="Close">
+        &times;
+    </button>
+
+</div>
+
+
+            <!-- FORM BODY -->
+            <div class="modal-body luxury-book-body">
+
+                <form id="luxuryBookingForm">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control"
+                                   placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Email Address</label>
+                            <input type="email" class="form-control"
+                                   placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Phone Number</label>
+                            <input type="tel" class="form-control"
+                                   placeholder="Enter phone number"
+                                   pattern="[0-9]{10}" maxlength="10" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Select Car Brand</label>
+                            <select class="form-control" id="bookingBrand" required>
+                                <option value="" disabled selected>Select Brand</option>
+                                <option>BMW</option>
+                                <option>Mercedes-Benz</option>
+                                <option>Audi</option>
+                                <option>Porsche</option>
+                                <option>Ferrari</option>
+                                <option>Lamborghini</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label>Message</label>
+                            <textarea class="form-control" rows="3"
+                                      placeholder="Write your message..."
+                                      required></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="luxury-book-buttons">
+
+                        <button type="submit" class="book-submit">
+                            Submit 
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- carosel -->
+<main>
+   <section class="hero" id="hero">
+    <div class="bg-sky parallax" data-depth="4" aria-hidden="true"></div>
+    <div class="bg-glow parallax" data-depth="8" aria-hidden="true"></div>
+    <div class="bg-city parallax" data-depth="14" aria-hidden="true">
+      <svg class="city-svg" viewBox="0 0 1600 430" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          <pattern id="winWarm" width="18" height="24" patternUnits="userSpaceOnUse">
+            <rect x="5" y="7" width="6" height="9" fill="#ffcf9a" />
+          </pattern>
+          <pattern id="winCool" width="14" height="20" patternUnits="userSpaceOnUse">
+            <rect x="4" y="5" width="5" height="8" fill="#9fc6e8" />
+          </pattern>
+          <linearGradient id="cityFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#161c26" />
+            <stop offset="1" stop-color="#0a0e14" />
+          </linearGradient>
+        </defs>
+        <g id="cityFar">
+          <rect x="-20" y="200" width="110" height="230"/><rect x="95" y="150" width="90" height="280"/>
+          <rect x="195" y="225" width="70" height="205"/><rect x="275" y="120" width="105" height="310"/>
+          <rect x="390" y="185" width="85" height="245"/><rect x="485" y="235" width="65" height="195"/>
+          <rect x="560" y="150" width="110" height="280"/><rect x="680" y="210" width="80" height="220"/>
+          <rect x="770" y="130" width="120" height="300"/><rect x="900" y="195" width="90" height="235"/>
+          <rect x="1000" y="240" width="70" height="190"/><rect x="1080" y="160" width="105" height="270"/>
+          <rect x="1195" y="220" width="85" height="210"/><rect x="1290" y="140" width="115" height="290"/>
+          <rect x="1415" y="205" width="90" height="225"/><rect x="1515" y="165" width="105" height="265"/>
+        </g>
+        <use href="#cityFar" fill="url(#cityFade)" opacity="0.85" />
+        <use href="#cityFar" fill="url(#winWarm)" opacity="0.14" />
+        <g id="cityNear">
+          <rect x="40" y="300" width="130" height="130"/><rect x="250" y="270" width="100" height="160"/>
+          <rect x="430" y="310" width="120" height="120"/><rect x="620" y="255" width="95" height="175"/>
+          <rect x="800" y="295" width="140" height="135"/><rect x="1010" y="265" width="105" height="165"/>
+          <rect x="1190" y="300" width="125" height="130"/><rect x="1390" y="275" width="110" height="155"/>
+        </g>
+        <use href="#cityNear" fill="#0b0f15" />
+        <use href="#cityNear" fill="url(#winCool)" opacity="0.20" />
+        <use href="#cityNear" fill="url(#winWarm)" opacity="0.10" />
+        <g>
+          <path d="M735 430 L742 280 L775 255 L808 280 L815 430 Z" fill="#0d1219" />
+          <rect x="752" y="285" width="36" height="145" fill="url(#winCool)" opacity="0.28" />
+          <line x1="775" y1="255" x2="775" y2="216" stroke="#0d1219" stroke-width="4" />
+          <circle class="beacon" cx="775" cy="212" r="4" fill="#ff5a4e" />
+        </g>
+      </svg>
+    </div>
+    <div class="road" aria-hidden="true">
+      <span class="lane"></span>
+      <span class="lane lane-far"></span>
+      <span class="road-sheen"></span>
+    </div>
+    <div class="streaks" aria-hidden="true">
+      <span class="streak s1"></span>
+      <span class="streak s2"></span>
+      <span class="streak s3"></span>
+      <span class="streak s4"></span>
+    </div>
+    <div class="container hero-content">
+      <div class="row">
+        <div class="col-12 col-lg-6 col-xl-5">
+          <p class="eyebrow reveal" style="--d:.45s">Discover the Extraordinary</p>
+          <h1 class="hero-title reveal" style="--d:.62s">Power Meets <span class="accent-word">Elegance</span></h1>
+          <p class="hero-desc reveal" style="--d:.8s">Experience bold design, refined comfort, and exceptional performance crafted for ever journey.</p>
+          <div class="hero-cta d-flex flex-column flex-sm-row flex-wrap gap-3 reveal" style="--d:.98s">
+            <a href="contact.html" class="btn-premium ghost">Book a Test Drive</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+<div class="car-stage">
+    <div class="car-scene">
+        <div class="car-track">
+
+            <div class="car-shadow"></div>
+            <div class="car-underglow"></div>
+            <div class="beam"></div>
+
+            <svg class="car-svg"
+                 viewBox="0 0 1000 380"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Luxury sports car">
+
+                <defs>
+                    <linearGradient id="sportBody" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="20%" stop-color="#c9cdd2"/>
+                        <stop offset="48%" stop-color="#737b85"/>
+                        <stop offset="75%" stop-color="#303640"/>
+                        <stop offset="100%" stop-color="#11151b"/>
+                    </linearGradient>
+
+                    <linearGradient id="sportGlass" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#647b91"/>
+                        <stop offset="100%" stop-color="#07111e"/>
+                    </linearGradient>
+
+                    <linearGradient id="sportRim" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="50%" stop-color="#737b87"/>
+                        <stop offset="100%" stop-color="#252a31"/>
+                    </linearGradient>
+
+                    <filter id="sportGlow">
+                        <feGaussianBlur stdDeviation="5"/>
+                    </filter>
+                </defs>
+
+                <!-- Car body -->
+                <g class="car-shell">
+
+                    <!-- Main body -->
+                    <path d="
+                        M85 250
+                        L105 218
+                        Q125 200 190 194
+                        L275 182
+                        Q340 113 430 95
+                        Q530 70 625 100
+                        Q710 119 778 177
+                        L850 194
+                        Q899 205 925 235
+                        L935 265
+                        L910 287
+                        L100 287
+                        L75 270 Z"
+                        fill="url(#sportBody)"
+                        stroke="#e0e5ea"
+                        stroke-width="2"/>
+
+                    <!-- Roof and windows -->
+                    <path d="
+                        M295 181
+                        Q360 113 432 104
+                        Q525 84 612 108
+                        Q682 124 746 178
+                        Z"
+                        fill="url(#sportGlass)"
+                        stroke="#252e39"
+                        stroke-width="4"/>
+
+                    <!-- Window separator -->
+                    <path d="M510 99 L530 180"
+                          stroke="#111820" stroke-width="8"/>
+
+                    <path d="M315 180 L745 178"
+                          stroke="#e5e8ed" stroke-width="2"
+                          opacity=".35"/>
+
+                    <!-- Side body details -->
+                    <path d="M110 224 Q430 190 860 218"
+                          fill="none" stroke="#ffffff"
+                          stroke-width="2" opacity=".4"/>
+
+                    <path d="M300 185 L285 280 M700 181 L735 280"
+                          stroke="#343b45" stroke-width="3"/>
+
+                    <!-- Side air intake -->
+                    <path d="M565 240 L670 235 L650 265 L570 267 Z"
+                          fill="#111820"/>
+
+                    <path d="M580 246 L650 242"
+                          stroke="#89929d" stroke-width="3"/>
+
+                    <!-- Front grille -->
+                    <path d="M85 240 L145 238 L132 270 L90 271 Z"
+                          fill="#090d12"/>
+
+                    <path d="M92 244 L140 243"
+                          stroke="#c4d5e5" stroke-width="3"/>
+
+                    <!-- Headlight -->
+                    <path d="M90 211 L170 204 L151 222 L105 228 Z"
+                          fill="#ffffff" filter="url(#sportGlow)"/>
+
+                    <path d="M90 211 L170 204 L151 222 L105 228 Z"
+                          fill="#dff4ff"/>
+
+                    <!-- Rear light -->
+                    <path d="M865 204 L915 224 L920 244 L875 231 Z"
+                          fill="#ff2639" filter="url(#sportGlow)"/>
+
+                    <path d="M865 204 L915 224 L920 244 L875 231 Z"
+                          fill="#e21d32"/>
+
+                    <!-- Side mirror -->
+                    <path d="M285 174 L260 162 L244 173 L280 186 Z"
+                          fill="#242a32"/>
+
+                    <!-- Door handles -->
+                    <rect x="390" y="208" width="48" height="5"
+                          rx="2" fill="#242a32"/>
+
+                    <rect x="690" y="207" width="42" height="5"
+                          rx="2" fill="#242a32"/>
+
+                    <!-- Lower body -->
+                    <path d="M110 275 L880 275 L855 290 L125 290 Z"
+                          fill="#11151a"/>
+
+                    <!-- Wheels -->
+                    <g class="wheel" transform="translate(270 275)">
+                        <circle r="62" fill="#080a0e"/>
+                        <circle r="51" fill="#171d25" stroke="#89929c" stroke-width="4"/>
+                        <g class="wheel-rot">
+                            <circle r="39" fill="#252c35"/>
+                            <g stroke="url(#sportRim)" stroke-width="7">
+                                <path d="M0 -38 L0 38"/>
+                                <path d="M-38 0 L38 0"/>
+                                <path d="M-27 -27 L27 27"/>
+                                <path d="M-27 27 L27 -27"/>
+                            </g>
+                            <circle r="12" fill="#aeb7c2"/>
+                            <circle r="5" fill="#252b34"/>
+                        </g>
+                    </g>
+
+                    <g class="wheel" transform="translate(760 275)">
+                        <circle r="62" fill="#080a0e"/>
+                        <circle r="51" fill="#171d25" stroke="#89929c" stroke-width="4"/>
+                        <g class="wheel-rot">
+                            <circle r="39" fill="#252c35"/>
+                            <g stroke="url(#sportRim)" stroke-width="7">
+                                <path d="M0 -38 L0 38"/>
+                                <path d="M-38 0 L38 0"/>
+                                <path d="M-27 -27 L27 27"/>
+                                <path d="M-27 27 L27 -27"/>
+                            </g>
+                            <circle r="12" fill="#aeb7c2"/>
+                            <circle r="5" fill="#252b34"/>
+                        </g>
+                    </g>
+
+                    <!-- Roof highlight -->
+                    <path d="M300 180 Q420 75 620 104"
+                          fill="none" stroke="#ffffff"
+                          stroke-width="3" opacity=".45"/>
+
+                </g>
+            </svg>
+
+            <!-- Reflection -->
+            <svg class="car-reflection"
+                 viewBox="0 0 1000 380"
+                 aria-hidden="true">
+                <use href="#sportCar"/>
+            </svg>
+
+        </div>
+    </div>
+</div>
+
+
+      <!-- Model caption -->
+      <div class="model-badge reveal" style="--d:1.5s">
+        <span class="mb-rule" aria-hidden="true"></span>
+        <strong>THE ALL-NEW VELARIS ARGENTO X</strong>
+        <span class="mb-sub">DUAL-MOTOR AWD &middot; 0–100 KM/H IN 4.2 S</span>
+      </div>
+
+      <!-- Cinematic overlays -->
+      <div class="grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+<!-- description -->
+ 
+<!-- Luxury Car Description & Image Stack -->
+<section class="luxury-showcase" id="about">
+  <div class="luxury-showcase-content">
+    <p class="luxury-eyebrow">LUXURY CAR EXPLORER</p>
+
+    <h2>
+      Discover the <span>World of Luxury Cars</span>
+    </h2>
+
+    <p class="luxury-description">
+      Experience the extraordinary world of luxury automobiles. Discover iconic brands, explore stunning designs, and experience the perfect combination of power, comfort, and advanced technology. Your journey into automotive excellence starts here.
+    </p>
+
+    <a href="explore.html" class="luxury-explore-btn">
+      Explore Cars <span>&rarr;</span>
+    </a>
+  </div>
+
+  <div class="luxury-stack">
+    <div class="luxury-card">
+      <img
+        src="car1.jpg"
+        alt="Luxury sports car"
+      >
+    </div>
+
+    <div class="luxury-card">
+      <img
+        src="car2.jpg"
+        alt="Premium performance car"
+      >
+    </div>
+
+    <div class="luxury-card">
+      <img
+        src="car3.jpg"
+        alt="Luxury automobile"
+      >
+    </div>
+
+    <div class="luxury-card">
+      <img
+        src="car4.jpg"
+        alt="Premium luxury vehicle"
+      >
+    </div>
+
+    <div class="luxury-card">
+      <img
+        src="car5.jpg"
+        alt="Elegant modern car"
+      >
+    </div>
+
+    <div class="luxury-card">
+      <img
+        src="car6.jpg"
+        alt="Luxury sports automobile"
+      >
+    </div>
+  </div>
+</section>
+<!-- cars -->
+ 
+
+<section class="luxury-cars-section" id="explore">
+
+  <div class="cars-heading">
+    <p>LUXURY MEETS PERFORMANCE</p>
+    <h2>Featured Luxury <span>Cars</span></h2>
+    <div class="heading-line"></div>
+  </div>
+
+  <div class="luxury-cars-grid">
+
+    <!-- CAR 1 -->
+    <div class="flip-card-container">
+      <div class="flip-card">
+
+        <div class="card-front">
+          <img
+            src="car7.png"
+            alt="Porsche 911">
+        </div>
+
+        <div class="card-back">
+          <span class="car-number">01</span>
+          <p class="car-label">THE SPORTS ICON</p>
+          <h3>Porsche 911</h3>
+          <p class="car-price">₹2.00 Crore <small>onwards*</small></p>
+          <span class="car-category">SPORTS CAR</span>
+          <p class="car-description">
+            A legendary sports car combining precision handling,
+            timeless design and thrilling performance.
+          </p>
+          <a class="view-details-btn" href="details.html">
+            View Details <span>↗</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CAR 2 -->
+    <div class="flip-card-container">
+      <div class="flip-card">
+
+        <div class="card-front">
+          <img
+            src="car8.png"
+            alt="Mercedes-Benz">
+        </div>
+
+        <div class="card-back">
+          <span class="car-number">02</span>
+          <p class="car-label">TIMELESS ELEGANCE</p>
+          <h3>Mercedes-Benz</h3>
+          <p class="car-price">₹1.50 Crore <small>onwards*</small></p>
+          <span class="car-category">LUXURY SEDAN</span>
+          <p class="car-description">
+            Experience refined comfort, advanced technology
+            and sophisticated German engineering.
+          </p>
+          <a class="view-details-btn" href="details.html">
+            View Details <span>↗</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CAR 3 -->
+    <div class="flip-card-container">
+      <div class="flip-card">
+
+        <div class="card-front">
+          <img
+            src="car9.jpg"
+            alt="BMW luxury car">
+        </div>
+
+        <div class="card-back">
+          <span class="car-number">03</span>
+          <p class="car-label">ENGINEERED TO EXCITE</p>
+          <h3>BMW M Series</h3>
+          <p class="car-price">₹1.50 Crore <small>onwards*</small></p>
+          <span class="car-category">PERFORMANCE CAR</span>
+          <p class="car-description">
+            Dynamic performance, a driver-focused cockpit
+            and a bold, unmistakable road presence.
+          </p>
+          <a class="view-details-btn" href="details.html">
+            View Details <span>↗</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CAR 4 -->
+    <div class="flip-card-container">
+      <div class="flip-card">
+
+        <div class="card-front">
+          <img
+            src="car10.jpg"
+            alt="Luxury automobile">
+        </div>
+
+        <div class="card-back">
+          <span class="car-number">04</span>
+          <p class="car-label">BEYOND ORDINARY</p>
+          <h3>Luxury Supercar</h3>
+          <p class="car-price">₹3.00 Crore <small>onwards*</small></p>
+          <span class="car-category">SUPERCAR</span>
+          <p class="car-description">
+            Sculpted styling, an exotic presence and an
+            exhilarating experience for automotive enthusiasts.
+          </p>
+          <a class="view-details-btn" href="details.html">
+            View Details <span>↗</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- experience -->
+
+<!-- Luxury Car Explorer Cards -->
+<section class="lce-card-section">
+<h2 class="experience">THE ART OF DRIVING</h2>
+    <div class="lce-container">
+
+        <div class="lce-card-wrapper">
+
+            <!-- Animated Hover Background -->
+            <div class="lce-background"></div>
+
+            <!-- Card 1 -->
+            <div class="lce-card">
+
+                <div class="lce-card-main">
+                    <div class="lce-card-inner">
+
+                        <!-- <i class="fa-solid fa-car lce-icon"></i> -->
+                         <img src="img14.png" alt="">
+
+                        <h3>Luxury Collection</h3>
+
+                        <p>
+                            Explore a premium collection of luxury cars
+                            featuring elegant designs, powerful engines,
+                            and outstanding performance.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Card 2 -->
+            <div class="lce-card">
+
+                <div class="lce-card-main">
+                    <div class="lce-card-inner">
+
+                        <!-- <i class="fa-solid fa-gauge-high lce-icon"></i> -->
+                         <img src="img18.png" alt="">
+
+                        <h3>Power & Performance</h3>
+
+                        <p>
+                            Discover powerful engines, impressive speed,
+                            advanced technology, and exceptional driving
+                            performance.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Card 3 -->
+            <div class="lce-card">
+
+                <div class="lce-card-main">
+                    <div class="lce-card-inner">
+
+                        <!-- <i class="fa-solid fa-shield-halved lce-icon"></i> -->
+                         <img src="img15.png" alt="">
+
+                        <h3>Safety & Technology</h3>
+
+                        <p>
+                            Explore advanced safety features, smart
+                            technology, and innovative systems designed
+                            for a comfortable driving experience.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Card 4 -->
+            <div class="lce-card">
+
+                <div class="lce-card-main">
+                    <div class="lce-card-inner">
+
+                        <!-- <i class="fa-solid fa-scale-balanced lce-icon"></i> -->
+                         <img src="img16.png" alt="">
+
+                        <h3>Beyond Ordinary Driving</h3>
+
+                        <p>
+                          Experience the perfect blend of luxury, 
+                          innovation and performance, 
+                          where every journey becomes extraordinary.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Card 5 -->
+            <div class="lce-card">
+
+                <div class="lce-card-main">
+                    <div class="lce-card-inner">
+
+                        <!-- <i class="fa-solid fa-crown lce-icon"></i> -->
+                         <img src="img19.png" alt="">
+
+                        <h3>Premium Experience</h3>
+
+                        <p>
+                            Experience the perfect combination of luxury,
+                            comfort, sophisticated interiors, and
+                            exceptional craftsmanship.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Card 6 -->
+            <div class="lce-card">
+
+                <div class="lce-card-main">
+                    <div class="lce-card-inner">
+
+                        <!-- <i class="fa-solid fa-key lce-icon"></i> -->
+                         <img src="img17.png" alt="">
+
+                        <h3>Find Your Dream Car</h3>
+
+                        <p>
+                            Discover your dream luxury car by exploring
+                            different brands, unique designs, and
+                            outstanding features.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- why choose us -->
+ <section class="lux-features">
+
+    <div class="lux-header">
+        <h2>Why Choose Us</h2>
+        <p>Experience the world of luxury cars</p>
+    </div>
+
+    <div class="lux-card-container">
+
+        <div class="lux-card">
+            <img src="img1.png" alt="">
+            <h3>Premium Collection</h3>
+            <p>Explore a stunning collection of luxury cars from the world's most prestigious automotive brands.</p>
+        </div>
+
+        <div class="lux-card">
+            <img src="img2.png" alt="">
+            <h3>Detailed Car Insights</h3>
+            <p>Discover car specifications, performance, features, and pricing to make informed decisions.</p>
+        </div>
+
+        <div class="lux-card">
+            <img src="img3.png" alt="">
+            <h3>Powerful Performance</h3>
+            <p>Discover exceptional speed, powerful engines and thrilling performance.</p>
+        </div>
+
+        <div class="lux-card">
+            <img src="img4.png" alt="">
+            <h3>Exclusive Experience</h3>
+            <p>Experience the perfect blend of elegance, innovation, comfort, and exceptional performance.</p>
+        </div>
+
+    </div>
+
+</section>
+ <!-- reviews -->
+
+<main class="review-section">
+   <div class="review-heading">
+    <h2>What Our Customers Says</h2>
+    <p>Real experiences from our valued customers</p>
+  </div>
+  <div class="review-container">
+
+    <a class="review-card">
+      <img class="profile-img"
+        src="img8.jpg"
+        alt="Customer">
+      <h2>Sarah Williams</h2>
+      <p>
+        An amazing luxury car experience. The design,
+        comfort and performance exceeded my expectations.
+      </p>
+    </a>
+
+    <a class="review-card">
+      <img class="profile-img"
+        src="img6.jpg"
+        alt="Customer">
+      <h2>Antony Jenifer</h2>
+      <p>
+        Excellent collection of premium cars.
+        Exploring different models was simple and enjoyable.
+      </p>
+    </a>
+
+    <a class="review-card">
+      <img class="profile-img"
+        src="img7.jpg"
+        alt="Customer">
+      <h2>Emily Johnson</h2>
+      <p>
+        A beautiful platform for discovering luxury cars.
+        Loved the elegant design and smooth experience.
+      </p>
+    </a>
+
+  </div>
+</main>
+<!-- brands -->
+
+<section class="luxury-brand-section">
+
+    <h1 class="brand-bg-title">OUR BRANDS</h1>
+
+    <div class="luxury-carousel">
+
+        <button class="carousel-arrow prev" aria-label="Previous">
+            &#10094;
+        </button>
+
+        <div class="carousel-track">
+
+            <!-- BMW -->
+            <div class="brand-card" data-index="0">
+                <img src="carlogo1.png" alt="BMW">
+            </div>
+
+            <!-- Mercedes -->
+            <div class="brand-card" data-index="1">
+                <img src="carlogo2.png" alt="Mercedes Benz">
+            </div>
+
+            <!-- Audi -->
+            <div class="brand-card" data-index="2">
+                <img src="carlogo3.png" alt="Audi">
+            </div>
+
+            <!-- Porsche -->
+            <div class="brand-card" data-index="3">
+                <img src="carlogo4.png" alt="Porsche">
+            </div>
+
+            <!-- Lamborghini -->
+            <div class="brand-card" data-index="4">
+                <img src="carlogo5.png" alt="Lamborghini">
+            </div>
+
+            <!-- Ferrari -->
+            <div class="brand-card" data-index="5">
+                <img src="carlogo6.png" alt="Ferrari">
+            </div>
+
+        </div>
+
+        <button class="carousel-arrow next" aria-label="Next">
+            &#10095;
+        </button>
+
+    </div>
+
+
+    <!-- BRAND DETAILS -->
+
+    <div class="brand-details">
+
+        <h2 class="active-brand-name">BMW</h2>
+
+        <a href="brands.html" class="brand-explore-btn">
+            EXPLORE BRAND
+            <span>&#8599;</span>
+        </a>
+
+    </div>
+
+
+    <!-- DOTS -->
+
+    <div class="carousel-dots">
+
+        <span class="carousel-dot active" data-index="0"></span>
+        <span class="carousel-dot" data-index="1"></span>
+        <span class="carousel-dot" data-index="2"></span>
+        <span class="carousel-dot" data-index="3"></span>
+        <span class="carousel-dot" data-index="4"></span>
+        <span class="carousel-dot" data-index="5"></span>
+
+    </div>
+
+</section>
+
+<section class="contact-section">
+
+    <div class="contact-container">
+
+        <!-- LEFT SIDE -->
+        <div class="contact-info">
+
+            <span class="contact-tag">GET IN TOUCH</span>
+
+            <h2>
+                Let's Start Your<br>
+                <span>Dream Drive.</span>
+            </h2>
+
+            <p class="contact-description">
+                Have questions about luxury cars?
+                We are here to help you explore the world
+                of extraordinary automobiles. Get in touch
+                with us today.
+            </p>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <!-- <i class="fa-solid fa-location-dot"></i> -->
+                     <img src="img10.png" alt="" style="width: 30px; height: 30px;">
+                </div>
+                <div>
+                    <h4>Our Location</h4>
+                    <p>Coimbatore, Tamil Nadu, India</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <!-- <i class="fa-solid fa-phone"></i> -->
+                     <img src="img13.png" alt="" style="width: 30px; height: 30px;">
+                </div>
+                <div>
+                    <h4>Call Us</h4>
+                    <a href="#" style="text-decoration: none; color: rgb(241, 241, 241);">+91 98765 43210</a>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <!-- <i class="fa-solid fa-envelope"></i> -->
+                     <img src="img11.png" alt="" style="width: 30px; height: 30px;">
+                </div>
+                <div>
+                    <h4>Email Us</h4>
+                   <a href="#" style="text-decoration: none; color: rgb(241, 241, 241);"> info@luxurycarexplorer.com</a>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <!-- <i class="fa-solid fa-clock"></i> -->
+                     <img src="img9.png" alt="" style="width: 30px; height: 30px;">
+                </div>
+                <div>
+                    <h4>Working Hours</h4>
+                    <p>Monday - Saturday : 9 AM - 6 PM</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE FORM -->
+        <div class="contact-form-box">
+
+            <form id="contact" action="" method="post">
+
+                <h3>Send Us a Message</h3>
+
+                <h5>We would love to hear from you.</h5>
+
+                <fieldset>
+                    <input 
+                        placeholder="First Name"
+                        type="text"
+                        name="first_name"
+                        required>
+                </fieldset>
+
+                <fieldset>
+                    <input
+                        placeholder="Phone Number"
+                        type="tel"
+                        name="phone"
+                        required>
+                </fieldset>
+
+                <fieldset>
+                    <input
+                        placeholder="Email Address"
+                        type="email"
+                        name="email"
+                        required>
+                </fieldset>
+
+                <fieldset>
+                    <input
+                        placeholder="Subject"
+                        type="text"
+                        name="subject"
+                        required>
+                </fieldset>
+
+                <fieldset>
+                    <textarea
+                        placeholder="Your Message..."
+                        name="message"
+                        required></textarea>
+                </fieldset>
+
+                <fieldset>
+                    <button type="submit">
+                        SEND MESSAGE
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </fieldset>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- footer -->
+
+<div class="footer-container-fluid">
+
+  <!-- Section 1 -->
+  <div class="footer-section">
+    <img src="logo.png" class="footer-logo" alt="Logo" style="width: 150px; height: 150px;">
+
+    <p class="footer-description">
+      Discover the world of luxury automobiles.
+      Explore premium brands, elegant designs,
+      and exceptional driving experiences.
+    </p><br>
+
+    <!-- <h5>Follow Us</h5> -->
+    <div class="footer-social">
+      <a href="#"><img src="Whatsapp.png" alt="" style="width: 55PX; height: 55PX;"></a>
+      <a href="#"><img src="youtube.png" alt="" style="width: 50px; height: 50px;"></a>
+      <a href="#"><img src="instagram.png" alt="" style="width: 45px; height: 45px;"></a>
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="footer-section">
+    <div class="footlinks">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="brands.html">Brands</a></li>
+      <li><a href="details.html">Details</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="footer-section">
+   <div class="footcon">
+    <h4>Contact Us</h4>
+    <ul class="contact-list">
+      <li><img src="img11.png" alt="" style="width: 20px; height: 20px;"> &nbsp; info@luxurycarexplorer.com</li>
+      <li><img src="img13.png" alt="" style="width: 20px; height: 20px;"> &nbsp; +91 98765 43210</li>
+      <li><img src="img12.png" alt="" style="width: 20px; height: 20px;"> &nbsp; www.luxurycarexplorer.com</li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="footer-section">
+    <div class="footloc">
+    <h4>Our Location</h4>
+    <!-- <ul class="contact-list">
+      <li><i class="fa fa-map-marker"></i> Tamil Nadu, India</li>
+    </ul>
+    <p class="location-text">
+      Experience automotive excellence
+      and discover your dream car with us.
+    </p> -->
+   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125324.1635818766!2d76.87777191069816!3d11.010081054490474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859af2f971cb5%3A0x2fc1c81e183ed282!2sCoimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1793873435102!5m2!1sen!2sin" width="250" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+
+</div>
+
+<div class="copy">
+  <p>&copy; 2026 Luxury Car Explorer. All Rights Reserved.</p>
+</div>
+
+</body>
+</html>
